@@ -236,8 +236,8 @@ section{position:relative}
 
 /* ============ 关于我 · 总结 ============ */
 .about{padding:100px 6vw;background:rgba(247,246,241,.55);backdrop-filter:blur(2px)}
-.about-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.about-copy h2{font-family:var(--font-title);font-size:clamp(38px,4.2vw,56px);line-height:1.08;margin-bottom:10px;word-break:keep-all}
+.about-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:60px;align-items:center}
+.about-copy h2{font-family:var(--font-title);font-size:clamp(38px,4vw,52px);line-height:1.08;margin-bottom:10px;word-break:keep-all}
 .about-copy h2 em{font-family:var(--font-serif);font-weight:700;color:var(--purple)}
 .about-sub{margin:0 0 18px;font-family:var(--font-serif);font-size:18px;font-weight:700;font-style:italic;letter-spacing:.03em;color:var(--purple)}
 .about-copy p{font-size:15px;line-height:1.9;max-width:440px;margin-bottom:22px}
