@@ -100,7 +100,7 @@
   }
 
   /* ---------- 通用进场动画 ---------- */
-  const revealEls = document.querySelectorAll('.section-head, .intern-card, .pillar, .job-card, .weapon, .about-copy, .blindbox, .contact, .manuscript');
+  const revealEls = document.querySelectorAll('.section-head, .intern-card, .pillar, .job-card, .weapon, .about-copy, .about-quote, .blindbox, .contact');
   revealEls.forEach(el=>el.classList.add('reveal'));
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
