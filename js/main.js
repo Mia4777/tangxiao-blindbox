@@ -99,6 +99,32 @@
     onScroll();
   }
 
+
+  /* ---------- 贯穿线索：随滚动飘动的信 ---------- */
+  const flyingLetter = document.getElementById('flyingLetter');
+  if(flyingLetter && window.matchMedia('(min-width: 900px)').matches){
+    let ticking = false;
+    function moveLetter(){
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      // 沿视口横向蜿蜒，纵向正弦浮动，模拟参考视频飞鸟的跨屏轨迹
+      // 贴视口左右边缘游走，避开屏幕中央的标题与正文
+      const edge = Math.sin(p * Math.PI * 3) > 0 ? 5 : 87;
+      const x = edge + Math.sin(p * Math.PI * 9) * 4;
+      const y = 10 + Math.sin(p * Math.PI * 4 + 1.2) * 3;            // 导航栏下方，边缘游走不压正文
+      const r = Math.sin(p * Math.PI * 6) * 16;                      // 轻微摇摆
+      flyingLetter.style.transform =
+        `translate3d(calc(${x}vw - 24px), calc(${y}vh - 17px), 0) rotate(${r}deg)`;
+      // 首屏与末屏淡出，中段显示，避免遮挡首尾重点内容
+      flyingLetter.style.opacity = p > .04 && p < .94 ? '.62' : '0';
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if(!ticking){ ticking = true; requestAnimationFrame(moveLetter); }
+    }, {passive:true});
+    moveLetter();
+  }
+
   /* ---------- 通用进场动画 ---------- */
   const revealEls = document.querySelectorAll('.section-head, .intern-card, .pillar, .job-card, .weapon, .about-copy, .about-quote, .blindbox, .contact');
   revealEls.forEach(el=>el.classList.add('reveal'));
