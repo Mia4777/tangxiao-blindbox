@@ -21,7 +21,20 @@ body{
   font-family:var(--font-body);color:var(--ink);
   background-color:var(--bg);
   background-image:radial-gradient(var(--dot) 1.1px, transparent 1.1px);
-  background-size:24px 24px;overflow-x:hidden;line-height:1.6;
+  background-size:24px 24px;background-attachment:fixed;
+  overflow-x:hidden;line-height:1.6;
+}
+/* 连续氛围层：极淡柔光缓慢漂移，呼应参考视频中贯穿屏幕的云层 / 雾气 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 42% 32% at 28% 18%,rgba(201,242,77,.055),transparent 70%),
+    radial-gradient(ellipse 38% 30% at 74% 80%,rgba(123,92,214,.05),transparent 70%);
+  animation:auroraDrift 26s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(3%,2%,0) scale(1.06)}
 }
 ::selection{background:var(--lime);color:#111}
 a{color:inherit;text-decoration:none}
@@ -235,7 +248,7 @@ section{position:relative}
 .job-card li::before{content:"▸";position:absolute;left:0;color:var(--purple)}
 
 /* ============ 关于我 · 总结 ============ */
-.about{padding:96px 6vw 92px;background:rgba(247,246,241,.58);backdrop-filter:blur(2px)}
+.about{padding:96px 6vw 92px;background:linear-gradient(180deg,transparent 0,rgba(247,246,241,.58) 11%,rgba(247,246,241,.58) 89%,transparent 100%);backdrop-filter:blur(2px)}
 .about-inner{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
 .about-head .eyebrow{margin-bottom:12px}
 .about-head h2{font-family:var(--font-title);font-size:clamp(38px,4vw,54px);line-height:1.1;margin-bottom:12px;word-break:keep-all}
@@ -349,10 +362,22 @@ section{position:relative}
 .toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 24px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* 贯穿线索：随滚动飘动的信（低透明、走视口边缘、不遮挡内容） */
+.flying-letter{
+  position:fixed;top:0;left:0;z-index:50;pointer-events:none;
+  opacity:0;mix-blend-mode:multiply;
+  transform:translate3d(-100px,40vh,0) rotate(-8deg);
+  transition:opacity .6s ease;
+  will-change:transform;
+}
+.flying-letter svg{display:block;filter:drop-shadow(0 6px 10px rgba(40,38,72,.18))}
+
 /* ============ 进场动画 ============ */
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s, transform .6s}
-.reveal.in{opacity:1;transform:translateY(0)}
+/* 前景柔和浮现：轻微模糊 + 位移 + 顺滑缓动，模拟参考视频前景层层淡入 */
+.reveal{opacity:0;transform:translateY(24px);filter:blur(3px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),filter .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0);filter:blur(0)}
 /* 轻微交错浮现：向下滚动时同组卡片顺次衔接，不改布局与配色 */
 .job-card:nth-child(2),.about-pillars .pillar:nth-child(2),.weapon:nth-child(2){transition-delay:.06s}
 .job-card:nth-child(3),.about-pillars .pillar:nth-child(3),.weapon:nth-child(3){transition-delay:.12s}
