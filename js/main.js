@@ -118,6 +118,35 @@
   window.addEventListener('load', revealCheck);
   setTimeout(revealCheck, 400);
 
+  /* ---------- 终局小字：逐字浮现打字机 ---------- */
+  const finaleSub = document.querySelector('.finale-sub');
+  if (finaleSub) {
+    const fullText = finaleSub.textContent.trim();
+    finaleSub.textContent = '';
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    finaleSub.appendChild(caret);
+    let started = false;
+    function typeStart(){
+      if (started) return;
+      started = true;
+      let i = 0;
+      const timer = setInterval(()=>{
+        caret.insertAdjacentText('beforebegin', fullText[i]);
+        i++;
+        if (i >= fullText.length) {
+          clearInterval(timer);
+          setTimeout(()=>caret.remove(), 1400);
+        }
+      }, 58);
+    }
+    const tIO = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if (e.isIntersecting) { typeStart(); tIO.disconnect(); } });
+    }, {threshold:.5});
+    tIO.observe(finaleSub);
+    setTimeout(typeStart, 3500);
+  }
+
   /* ---------- 播客播放器：生成波形 + 播放/暂停切换 ---------- */
   document.querySelectorAll('[data-podcast]').forEach(player=>{
     const wave = player.querySelector('.pod-wave');
