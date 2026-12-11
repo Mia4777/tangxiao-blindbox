@@ -235,42 +235,31 @@ section{position:relative}
 .job-card li::before{content:"▸";position:absolute;left:0;color:var(--purple)}
 
 /* ============ 关于我 · 总结 ============ */
-.about{padding:100px 6vw;background:rgba(247,246,241,.55);backdrop-filter:blur(2px)}
-.about-inner{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
-.about-head h2{font-family:var(--font-title);font-size:clamp(38px,4vw,52px);line-height:1.08;margin-bottom:10px;word-break:keep-all}
-.about-copy h2 em{font-family:var(--font-serif);font-weight:700;color:var(--purple)}
-.about-sub{margin:0 0 18px;font-family:var(--font-serif);font-size:18px;font-weight:700;font-style:italic;letter-spacing:.03em;color:var(--purple)}
-.about-copy p{font-size:15px;line-height:1.9;max-width:440px;margin-bottom:22px}
-.about-tags{display:flex;gap:8px;flex-wrap:wrap}
-.about-tags span{font-size:11px;padding:6px 12px;border:1px solid #111;border-radius:999px}
-/* 手稿插画 */
-.about-bottom{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:60px;align-items:center}
-.manuscript{position:relative;margin-top:0;max-width:390px;background:#efe9d9;border:1px solid #d8cfb8;border-radius:3px;padding:22px 24px 20px 96px;box-shadow:0 14px 30px rgba(60,50,90,.14);transform:rotate(-1.5deg);overflow:hidden}
-.manuscript::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,110,90,.12) 27px 28px);pointer-events:none}
-.manuscript-pin{position:absolute;top:10px;left:14px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d45852,#8f2424);box-shadow:0 2px 4px rgba(0,0,0,.3);z-index:2}
-.quill{position:absolute;left:14px;bottom:6px;width:66px;height:110px;transform:rotate(8deg)}
-.manuscript-label{font-size:9px;letter-spacing:.2em;font-weight:800;color:#a08d6a;margin-bottom:10px}
-.manuscript-lines{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
-.manuscript-lines i{display:block;height:6px;background:linear-gradient(90deg,#b9ad91 0 88%,transparent 88%);border-radius:3px;transform-origin:left;animation:inkIn .8s backwards}
-.manuscript-lines i:nth-child(2){width:82%;animation-delay:.1s}
-.manuscript-lines i:nth-child(3){width:92%;animation-delay:.2s}
-.manuscript-lines i:nth-child(4){width:70%;animation-delay:.3s}
-.manuscript-lines i:nth-child(5){width:50%;animation-delay:.4s}
-@keyframes inkIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-.manuscript{cursor:pointer}
-.manuscript:hover{box-shadow:0 18px 38px rgba(60,50,90,.22)}
-.manuscript-quote{font-family:var(--font-serif);font-style:italic;font-size:14px;color:#4a4258;line-height:1.55;min-height:84px}
-.manuscript-quote::after{content:"▌";color:var(--purple);animation:cursorBlink .7s steps(1) infinite}
-@keyframes cursorBlink{50%{opacity:0}}
-.manuscript-note{display:block;font-size:9px;opacity:.62;margin-top:8px;letter-spacing:.06em}
-.quote-count{position:absolute;top:12px;right:14px;font-family:var(--font-title);font-size:10px;letter-spacing:.1em;color:#a08d6a;opacity:.8}
-.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pillar{display:grid;grid-template-columns:44px 1fr;gap:12px;background:var(--paper);padding:20px;border-radius:3px;box-shadow:0 8px 22px rgba(40,38,72,.1);transition:transform .25s, box-shadow .25s}
-.pillar:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(40,38,72,.18)}
-.pillar-num{font-family:var(--font-title);font-size:30px;color:var(--purple);line-height:1}
-.pillar h4{font-size:16px;margin-bottom:5px}
-.pillar p{grid-column:2;font-size:13px;line-height:1.7;opacity:.8}
-.about-quote{text-align:center;font-family:var(--font-serif);font-style:italic;font-size:clamp(22px,3.4vw,44px);margin-top:80px}
+.about{padding:96px 6vw 92px;background:rgba(247,246,241,.58);backdrop-filter:blur(2px)}
+.about-inner{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.about-head .eyebrow{margin-bottom:12px}
+.about-head h2{font-family:var(--font-title);font-size:clamp(38px,4vw,54px);line-height:1.1;margin-bottom:12px;word-break:keep-all}
+.about-sub{font-family:var(--font-serif);font-size:clamp(18px,2vw,22px);font-weight:700;font-style:italic;letter-spacing:.03em;color:var(--purple)}
+/* 三大能力卡 */
+.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pillar{position:relative;background:var(--paper);border-radius:5px;padding:28px 26px 26px;box-shadow:0 10px 26px rgba(40,38,72,.12);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--purple)}
+.pillar:nth-child(2)::before{background:var(--rose)}
+.pillar:nth-child(3)::before{background:#a8cf3a}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(40,38,72,.18)}
+.pillar-num{display:block;font-family:var(--font-title);font-size:34px;color:var(--purple);line-height:1;margin-bottom:12px}
+.pillar:nth-child(2) .pillar-num{color:var(--rose)}
+.pillar:nth-child(3) .pillar-num{color:#7fa521}
+.pillar h4{font-size:17px;margin-bottom:9px;letter-spacing:.02em}
+.pillar p{font-size:13px;line-height:1.8;opacity:.78}
+/* 底部：个人介绍 + 金句 */
+.about-bottom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center;padding-top:28px;border-top:1px dashed rgba(40,38,72,.18)}
+.about-copy p{font-size:14px;line-height:1.95;max-width:480px;opacity:.88;color:#3a3550}
+.about-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.about-tags span{font-size:11px;padding:6px 12px;border:1px solid #111;border-radius:999px;opacity:.72}
+.about-quote{position:relative;background:var(--paper);border-radius:5px;padding:32px 34px 32px 54px;box-shadow:0 10px 26px rgba(40,38,72,.12)}
+.quote-mark{position:absolute;left:16px;top:10px;font-family:var(--font-serif);font-size:72px;line-height:1;color:var(--purple);opacity:.45}
+.about-quote p{font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:clamp(20px,2.2vw,28px);line-height:1.5;color:#241e42;letter-spacing:.01em}
 
 /* ============ 秘密武器库 · 3D 翻转 ============ */
 .arsenal{padding:80px 6vw 100px;overflow:hidden}
@@ -364,6 +353,9 @@ section{position:relative}
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s, transform .6s}
 .reveal.in{opacity:1;transform:translateY(0)}
+/* 轻微交错浮现：向下滚动时同组卡片顺次衔接，不改布局与配色 */
+.job-card:nth-child(2),.about-pillars .pillar:nth-child(2),.weapon:nth-child(2){transition-delay:.06s}
+.job-card:nth-child(3),.about-pillars .pillar:nth-child(3),.weapon:nth-child(3){transition-delay:.12s}
 
 /* ============ 乙女抽卡 · 流光边框 / 扫光 / 开卡光柱 ============ */
 @property --ring-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
