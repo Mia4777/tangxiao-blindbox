@@ -581,12 +581,14 @@ section{position:relative}
 @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
 
 /* 工作经历：数据结果高亮突出 */
-.job-metrics{gap:10px;margin-bottom:20px}
-.job-metrics div{position:relative;overflow:hidden;background:linear-gradient(135deg,#efecf9,#e8f3d3);border:1px solid rgba(43,37,69,.09);padding:13px 12px 12px;border-radius:5px;box-shadow:inset 0 2px 0 rgba(201,242,77,.85)}
+.job-metrics{gap:9px;margin-bottom:20px}
+.job-metrics div{position:relative;overflow:hidden;background:linear-gradient(135deg,#efecf9,#e8f3d3);border:1px solid rgba(43,37,69,.09);padding:11px 12px 10px;border-radius:5px;box-shadow:inset 0 2px 0 rgba(201,242,77,.85)}
 .job-metrics div::after{content:"";position:absolute;right:-14px;top:-14px;width:44px;height:44px;border-radius:50%;background:rgba(201,242,77,.28)}
-.job-metrics strong{position:relative;z-index:1;font-size:clamp(29px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;color:#241e42;line-height:1.05;text-shadow:0 2px 0 rgba(255,255,255,.7)}
-.job-metrics div.metric-long strong{font-size:29px;letter-spacing:-.05em;white-space:nowrap}
-.job-metrics span{position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:.02em;color:#4b3f7a;opacity:1;margin-top:7px}
+/* 数字：编辑感衬线斜体，单位降级处理，避免整页数字又粗又大 */
+.job-metrics strong{position:relative;z-index:1;display:block;font-family:var(--font-serif);font-size:clamp(25px,2.6vw,31px);font-weight:700;font-style:italic;font-variant-numeric:lining-nums tabular-nums;line-height:1.08;letter-spacing:-.015em;color:#241e42}
+.job-metrics strong small{font-family:var(--font-body);font-size:.5em;font-style:normal;font-weight:700;letter-spacing:0;margin-left:1px;color:#4b3f7a}
+.job-metrics div.metric-long strong{font-size:clamp(21px,2.2vw,26px);font-style:normal;letter-spacing:-.03em;white-space:nowrap}
+.job-metrics span{position:relative;z-index:1;display:block;font-size:10px;font-weight:600;letter-spacing:.07em;color:#5a4d8a;opacity:1;margin-top:5px}
 .job-card[data-face="jump"] .job-metrics div{background:linear-gradient(135deg,#eaf6d8,#eeeaf8)}
 .job-card[data-face="cheer"] .job-metrics div{background:linear-gradient(135deg,#f4ecd8,#e9e6f7)}
 /* 数据弹入动效：让结果数字先抓住视线 */
@@ -596,7 +598,7 @@ section{position:relative}
 .job-card.in .job-metrics div:nth-child(3) strong{animation:metricPop .6s .32s both}
 .job-card.in .job-metrics div:nth-child(4) strong{animation:metricPop .6s .42s both}
 @media(max-width:760px){
-  .job-metrics strong{font-size:27px}
+  .job-metrics strong{font-size:24px}
   .job-metrics span{font-size:10px}
   .finale-sub{font-size:13px}
 }
